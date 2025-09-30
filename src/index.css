@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --primary: hsla(233, 11%, 84%, 0.51); 
+  --secondary: hsl(0,0%,98%);   
+  --font: hsl(235,24%,19%);
+}
+
+.dark {
+  --primary: hsl(235,21%,11%);
+  --secondary: hsl(235,24%,19%);   
+  --font: hsl(234,39%,85%);
+}
+
+body{
+  font-family: "Josefin Sans", sans-serif;
+  background-color: var(--primary);
+  color: var(--font);
+}
+
+#input, #list{
+  background-color: var(--secondary);
+}
+
+input{
+  color: var(--font);
+  font-family: inherit;
+}
+
+.filter{
+  background-color: var(--secondary);
+}
+
+/* 
+main{
+  background-color: var(--secondary);
+} */
