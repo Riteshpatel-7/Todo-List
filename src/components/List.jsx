@@ -3,7 +3,10 @@ import iconCross from "/assets/icon-cross.svg";
 export default function List({ todoList, setTodoList }) {
   return (
     <>
-      <div id="list" className="max-h-[362px] overflow-auto flex flex-col rounded-t-md shadow-2xl shadow-[#00000018] mt-8">
+      <div
+        id="list"
+        className="max-h-[362px] overflow-auto flex flex-col rounded-t-md shadow-2xl shadow-[#00000018] mt-8"
+      >
         {todoList.length ? (
           todoList.map((ele) => (
             <div
@@ -95,49 +98,107 @@ export default function List({ todoList, setTodoList }) {
             </div>
           ))
         ) : (
-          <div className="text-center p-4">No tasks yet. Add your first one!</div>
+          <div className="text-center p-4">
+            No tasks yet. Add your first one!
+          </div>
         )}
-        
       </div>
       <div className="filter rounded-b-md flex justify-between p-4 font-bold">
-          <div className="w-[100%] opacity-50">
-            {`${todoList.reduce((accumulator, currentValue) => {
-              if (!currentValue.isCompleted) return accumulator + 1;
-              return accumulator;
-            }, 0)}`}{" "}
-            tasks left
-          </div>
-          <div className="w-[110%] hidden md:block">
+        <div className="w-[100%] opacity-50">
+          {`${todoList.reduce((accumulator, currentValue) => {
+            if (!currentValue.isCompleted) return accumulator + 1;
+            return accumulator;
+          }, 0)}`}{" "}
+          tasks left
+        </div>
+        <div className="w-[110%] hidden md:block">
           <div className=" justify-between flex">
-            <div 
-            onClick={()=>{setTodoList((prev)=> prev.map((ele)=> ({...ele, display: 'block'})))}}
-            className=" opacity-50 hover:opacity-100 cursor-pointer">
+            <div
+              onClick={() => {
+                setTodoList((prev) =>
+                  prev.map((ele) => ({ ...ele, display: "block" }))
+                );
+              }}
+              className=" opacity-50 hover:opacity-100 cursor-pointer"
+            >
               All
             </div>
-            <div 
-            onClick={()=>{setTodoList((prev)=> prev.map((ele)=> (ele.isCompleted? {...ele, display: 'hidden'} : {...ele, display: 'block'})))}}
-            className=" opacity-50 hover:opacity-100 cursor-pointer">
+            <div
+              onClick={() => {
+                setTodoList((prev) =>
+                  prev.map((ele) =>
+                    ele.isCompleted
+                      ? { ...ele, display: "hidden" }
+                      : { ...ele, display: "block" }
+                  )
+                );
+              }}
+              className=" opacity-50 hover:opacity-100 cursor-pointer"
+            >
               Active
             </div>
-            <div 
-            onClick={()=>{setTodoList((prev)=> prev.map((ele)=> (!ele.isCompleted? {...ele, display: 'hidden'} : {...ele, display: 'block'})))}}
-            className=" opacity-50 hover:opacity-100 cursor-pointer">
+            <div
+              onClick={() => {
+                setTodoList((prev) =>
+                  prev.map((ele) =>
+                    !ele.isCompleted
+                      ? { ...ele, display: "hidden" }
+                      : { ...ele, display: "block" }
+                  )
+                );
+              }}
+              className=" opacity-50 hover:opacity-100 cursor-pointer"
+            >
               Completed
             </div>
           </div>
-          </div>
-          <div 
-          onClick={()=>{setTodoList((prev)=> prev.filter((ele)=> ele.isCompleted ? false : true))}}
-          className="w-[100%] text-right opacity-50 hover:opacity-100 cursor-pointer">
-            Clear Completed
-          </div>
         </div>
+        <div
+          onClick={() => {
+            setTodoList((prev) =>
+              prev.filter((ele) => (ele.isCompleted ? false : true))
+            );
+          }}
+          className="w-[100%] text-right opacity-50 hover:opacity-100 cursor-pointer"
+        >
+          Clear Completed
+        </div>
+      </div>
       <div className="filter shadow-xl shadow-[#0000000f] p-2 font-bold rounded-md mt-8 overflow-hidden flex justify-evenly md:hidden">
-        <div className=" opacity-50 hover:opacity-100 cursor-pointer">All</div>
-        <div className=" opacity-50 hover:opacity-100 cursor-pointer">
+        <div
+          onClick={() => {
+            setTodoList((prev) =>
+              prev.map((ele) => ({ ...ele, display: "block" }))
+            );
+          }}
+          className=" opacity-50 hover:opacity-100 cursor-pointer"
+        >
+          All
+        </div>
+        <div 
+         onClick={() => {
+                setTodoList((prev) =>
+                  prev.map((ele) =>
+                    ele.isCompleted
+                      ? { ...ele, display: "hidden" }
+                      : { ...ele, display: "block" }
+                  )
+                );
+              }}
+        className=" opacity-50 hover:opacity-100 cursor-pointer">
           Active
         </div>
-        <div className=" opacity-50 hover:opacity-100 cursor-pointer">
+        <div 
+        onClick={() => {
+                setTodoList((prev) =>
+                  prev.map((ele) =>
+                    !ele.isCompleted
+                      ? { ...ele, display: "hidden" }
+                      : { ...ele, display: "block" }
+                  )
+                );
+              }}
+        className=" opacity-50 hover:opacity-100 cursor-pointer">
           Completed
         </div>
       </div>
