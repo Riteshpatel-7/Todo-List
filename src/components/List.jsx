@@ -12,7 +12,7 @@ export default function List({ todoList, setTodoList }) {
             <div
               key={ele.id}
               id={ele.id}
-              className={`p-4 border-b-2 border-gray-200 flex text-[1.1rem] transition-all ${ele.display}`}
+              className={`p-4 border-b-2 border-[#a9a9a965] flex text-[1.1rem] transition-all ${ele.display}`}
             >
               <div className="w-[10%]">
                 {ele.isCompleted ? (
